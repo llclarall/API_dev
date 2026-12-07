@@ -1,4 +1,11 @@
 {
     "html.autoClosingTags": true,
+    "html.suggest.html5": true,
+    "editor.quickSuggestions": {
+        "other": true,
+        "comments": false,
+        "strings": true
+    },
+    "editor.suggestOnTriggerCharacters": true,
     "emmet.triggerExpansionOnTab": true
 }

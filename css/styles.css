@@ -1,5 +1,114 @@
+
+/* variables */
+
+:root {
+  --couleur-primaire: #eb7125;      
+  --couleur-primaire-fonce: #b05116;
+  --fond: #f9f6e8;           
+  --texte: #3b2a1e;          
+  --texte-secondaire: #54473e;
+}
+
+/* global structure */
+
 *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--fond);
+  color: var(--texte);
+  line-height: 1.6;
+  min-height: 100vh;        
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;       
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+/* header & nav */
+
+header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--bordure);
+  padding: 1rem 1.25rem;
+}
+
+.header-container {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--couleur-primaire);
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--texte);
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 2px solid transparent;
+  transition: background-color 0.2s, color 0.2s, border 0.2s;
+}
+
+nav a:hover,
+nav a:focus-visible {
+  background-color: none;
+  color: var(--couleur-primaire);
+  border: 2px solid var(--couleur-primaire);
+}
+
+nav a.active {
+  background-color: var(--couleur-primaire);
+  color: white;
+}
+
+/* footer */
+
+footer {
+  text-align: center;
+  padding: 1.5rem;
+  background-color: var(--surface);
+  border-top: 1px solid var(--bordure);
+  color: var(--texte-secondaire);
+  font-size: 0.9rem;
+}
+
+/* responsive */
+
+@media (max-width: 600px) {
+  .header-container {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
 }
