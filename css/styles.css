@@ -161,12 +161,12 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-#btn-aleatoire, .btn-theme {
+#btn-random, .btn-theme {
   background-color: #e2e8f0;
   color: var(--couleur-texte);
 }
 
-#btn-aleatoire:hover, .btn-theme:hover {
+#btn-random:hover, .btn-theme:hover {
   background-color: #cbd5e1;
 }
 

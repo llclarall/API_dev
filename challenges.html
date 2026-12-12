@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Défis</title>
+    <title>Anti-ennui - Mes défis</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -14,8 +14,8 @@
             <nav>
                 <ul>
                     <li><a href="index.html">Générateur</a></li>
-                    <li><a href="defis.html" class="active">Mes défis</a></li>
-                    <li><a href="explorer.html">Explorer</a></li>
+                    <li><a href="challenges.html" class="active">Mes défis</a></li>
+                    <li><a href="explore.html">Explorer</a></li>
                 </ul>
             </nav>            
         </div>
@@ -24,14 +24,14 @@
     <main>
         
         <section>
-            <h1 id="title-defis">Mon Carnet de Défis</h1>
+            <h1 id="title-challenges">Mon Carnet de Défis</h1>
             <p>Retrouve ici les activités que tu as acceptées et valide celles que tu as terminées.</p>
 
-            <div class="stats-defis">
-                <p>Défis accomplis : <strong id="compteur-termines">0</strong> / <strong id="compteur-total">0</strong></p>
+            <div class="stats-challenges">
+                <p>Défis accomplis : <strong id="finished-counter">0</strong> / <strong id="total-counter">0</strong></p>
             </div>
 
-            <div id="list-defis">
+            <div id="list-challenges">
                 <p class="message-info">Tu n'as pas encore accepté de défi. Rends-toi sur le générateur !</p>
             </div>
         </section>
@@ -42,6 +42,6 @@
     <p>Projet Programmation Web IMAC1 - Propulsé par Bored API</p>
     </footer>
 
-  <script src="js/defis.js"></script>
+  <script type="module" src="js/challenges.js"></script>
 </body>
 </html>

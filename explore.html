@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Explorer</title>
+    <title>Anti-ennui - Explorer</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -14,8 +14,8 @@
             <nav>
                 <ul>
                     <li><a href="index.html">Générateur</a></li>
-                    <li><a href="defis.html">Mes défis</a></li>
-                    <li><a href="explorer.html" class="active">Explorer</a></li>
+                    <li><a href="challenges.html">Mes défis</a></li>
+                    <li><a href="explore.html" class="active">Explorer</a></li>
                 </ul>
             </nav>            
         </div>
@@ -23,9 +23,9 @@
 
     <main>
         <section>
-            <h1 id="title-explorer">Explorer par ambiance</h1>
+            <h1 id="title-explore">Explorer par ambiance</h1>
             <p>Choisis un thème ci-dessous pour afficher une sélection d'idées adaptées.</p>
-
+            <br>
             <div class="theme-grid" role="group">
                 <button type="button" class="btn-theme" data-type="recreational">Loisirs & Détente</button>
                 <button type="button" class="btn-theme" data-type="education">Apprendre quelque chose</button>
@@ -34,7 +34,7 @@
                 <button type="button" class="btn-theme" data-type="social">À faire à plusieurs</button>
             </div>
 
-            <div id="results-explorer">
+            <div id="explore-results">
                 <p class="message-info">Sélectionne un thème pour charger des suggestions.</p>
             </div>
         </section>
@@ -44,7 +44,7 @@
         <p>Projet Programmation Web IMAC1 - Propulsé par Bored API</p>
     </footer>
 
-    <script src="js/explorer.js"></script>
+    <script type="module" src="js/explore.js"></script>
 
 </body>
 </html>
