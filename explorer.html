@@ -23,18 +23,19 @@
 
     <main>
         <section>
-            <h1>Explorer par ambiance</h1>
+            <h1 id="title-explorer">Explorer par ambiance</h1>
             <p>Choisis un thème ci-dessous pour afficher une sélection d'idées adaptées.</p>
 
-            <!-- boutons de sélection rapide avec attributs data ici -->
-            <div>
-                <button type="button">Loisirs & Détente</button>
-                <!-- etc -->
+            <div class="theme-grid" role="group">
+                <button type="button" class="btn-theme" data-type="recreational">Loisirs & Détente</button>
+                <button type="button" class="btn-theme" data-type="education">Apprendre quelque chose</button>
+                <button type="button" class="btn-theme" data-type="diy">Bricolage & Création</button>
+                <button type="button" class="btn-theme" data-type="cooking">En cuisine</button>
+                <button type="button" class="btn-theme" data-type="social">À faire à plusieurs</button>
             </div>
 
-            <!-- zone d'affichage des résultats multiples ici -->
-            <div>
-                <p>Sélectionne un thème pour charger des suggestions.</p>
+            <div id="results-explorer">
+                <p class="message-info">Sélectionne un thème pour charger des suggestions.</p>
             </div>
         </section>
     </main>

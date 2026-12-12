@@ -22,21 +22,20 @@
     </header>
 
     <main>
+        
         <section>
-            <h1>Mon Carnet de Défis</h1>
+            <h1 id="title-defis">Mon Carnet de Défis</h1>
             <p>Retrouve ici les activités que tu as acceptées et valide celles que tu as terminées.</p>
+
+            <div class="stats-defis">
+                <p>Défis accomplis : <strong id="compteur-termines">0</strong> / <strong id="compteur-total">0</strong></p>
+            </div>
+
+            <div id="list-defis">
+                <p class="message-info">Tu n'as pas encore accepté de défi. Rends-toi sur le générateur !</p>
+            </div>
         </section>
 
-        <!-- stats des défis ici -->
-        <div>
-        <p>Défis accomplis : <strong>0</strong> / <strong>0</strong></p>
-      </div>
-
-      <!-- liste des défis sauvegardés (injectée par JS) ici -->
-      <div >
-        <p>Tu n'as pas encore accepté de défi. Rends-toi sur le générateur !</p>
-      </div>
-    </section>
     </main>
 
     <footer>

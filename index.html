@@ -26,8 +26,8 @@
             <h1>Que faire aujourd'hui ?</h1>
             <p>Trouve une activité aléatoire ou filtre selon tes envies.</p>
 
-            <form id="form-filtres">
-                <div class="champ">
+            <form id="form-filters">
+                <div class="field">
                 <label for="select-type">Catégorie :</label>
                 <select id="select-type" name="type">
                     <option value="">Toutes les catégories</option>
@@ -43,7 +43,7 @@
                 </select>
                 </div>
 
-                <div class="champ">
+                <div class="field">
                     <label for="input-participants">Nombre de participants :</label>
                     <input type="number" id="input-participants" name="participants" min="1" max="8" placeholder="Ex : 1">
                     </div>
@@ -53,7 +53,7 @@
                     <button type="button" id="btn-aleatoire">Surprends-moi !</button>
                 </div>
 
-                <div id="zone-resultat" aria-live="polite">
+                <div id="zone-results">
                     <p class="message-info">Clique sur un bouton pour découvrir une activité.</p>
                 </div>
             </form>
