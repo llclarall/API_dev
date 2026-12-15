@@ -2,9 +2,10 @@ const API_BASE_URL = "https://www.boredapi.com/api";
 
 /**
  * fetches data from the Bored API
- * @param {string} endpoint - The API endpoint path
+ * @param {string} endpoint
  * @returns {Promise<any>}
  */
+
 async function fetchApi(endpoint) {
   const response = await fetch(`${API_BASE_URL}${endpoint}`);
 
@@ -23,6 +24,7 @@ async function fetchApi(endpoint) {
  * fetches a random activity from the Bored API (request #1)
  * @returns {Promise<Object>}
  */
+
 export async function fetchRandomActivity() {
   try {
     const data = await fetchApi("/activity");
@@ -40,10 +42,11 @@ export async function fetchRandomActivity() {
 
 /**
  * fetches activities from the Bored API matching specific criteria (request #2)
- * @param {string} type - Activity category (optional)
- * @param {string} participants - Number of participants (optional)
+ * @param {string} type
+ * @param {string} participants
  * @returns {Promise<Array<Object>>}
  */
+
 export async function fetchActivityByCriteria(type = "", participants = "") {
   const params = new URLSearchParams();
   if (type) params.append("type", type);

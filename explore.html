@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anti-ennui - Explorer</title>
+    <title>Anti-boredom - Explore</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
     <header>
         <div class="header-container">
-            <a href="index.html" class="logo">Anti-ennui</a>
+            <a href="index.html" class="logo">Anti-boredom</a>
             <nav>
                 <ul>
-                    <li><a href="index.html">Générateur</a></li>
-                    <li><a href="challenges.html">Mes défis</a></li>
-                    <li><a href="explore.html" class="active">Explorer</a></li>
+                    <li><a href="index.html">Generator</a></li>
+                    <li><a href="challenges.html">My Challenges</a></li>
+                    <li><a href="explore.html" class="active">Explore</a></li>
                 </ul>
             </nav>            
         </div>
@@ -23,25 +24,25 @@
 
     <main>
         <section>
-            <h1 id="title-explore">Explorer par ambiance</h1>
-            <p>Choisis un thème ci-dessous pour afficher une sélection d'idées adaptées.</p>
+            <h1 id="title-explore">Explore by Theme</h1>
+            <p>Choose a theme below to display a selection of adapted ideas.</p> <br>
             <br>
             <div class="theme-grid" role="group">
-                <button type="button" class="btn-theme" data-type="recreational">Loisirs & Détente</button>
-                <button type="button" class="btn-theme" data-type="education">Apprendre quelque chose</button>
-                <button type="button" class="btn-theme" data-type="diy">Bricolage & Création</button>
-                <button type="button" class="btn-theme" data-type="cooking">En cuisine</button>
-                <button type="button" class="btn-theme" data-type="social">À faire à plusieurs</button>
+                <button type="button" class="btn-theme" data-type="recreational">Recreational & Relaxation</button>
+                <button type="button" class="btn-theme" data-type="education">Learn Something</button>
+                <button type="button" class="btn-theme" data-type="diy">DIY & Creation</button>
+                <button type="button" class="btn-theme" data-type="cooking">In the Kitchen</button>
+                <button type="button" class="btn-theme" data-type="social">For Several People</button>
             </div>
 
             <div id="explore-results">
-                <p class="message-info">Sélectionne un thème pour charger des suggestions.</p>
+                <p class="message-info">Choose a theme to load suggestions.</p>
             </div>
         </section>
     </main>
 
     <footer>
-        <p>Projet Programmation Web IMAC1 - Propulsé par Bored API</p>
+        <p>Project Web Programming IMAC1 - Powered by Bored API</p>
     </footer>
 
     <script type="module" src="js/explore.js"></script>

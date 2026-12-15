@@ -47,18 +47,19 @@ function renderActivityList(activities) {
   resultsContainer.innerHTML = selection
     .map((item) => {
       const categoryFr = TYPE_TRANSLATIONS[item.type] || item.type;
-      const priceLabel = item.price === 0 ? "Gratuit" : `Budget : ${Math.round(item.price * 10)}/10`;
+      const priceLabel = item.price === 0 ? "Free" : `Budget : ${Math.round(item.price * 10)}/10`;
 
       return `
-        <article class="carte-activite">
+        <article class="card-activity">
           <div class="badges">
             <span class="badge">${categoryFr}</span>
             <span class="badge">${item.participants} participant(s)</span>
             <span class="badge">${priceLabel}</span>
           </div>
           <h2>${item.activity}</h2>
-          <button type="button" class="btn-save-explore" data-activity='${JSON.stringify(item).replace(/'/g, "&apos;")}'>
-            Relever ce défi
+          <button type="button" class="btn-save-explore icon-button" title="Save this challenge" data-activity='${JSON.stringify(item).replace(/'/g, "&apos;")}'>
+            <i class="bi bi-bookmark-plus"></i>
+            <span class="visually-hidden">Save this challenge</span>
           </button>
         </article>
       `;
@@ -73,14 +74,14 @@ function renderActivityList(activities) {
 async function handleThemeClick(event) {
   const selectedType = event.currentTarget.dataset.type;
 
-  resultsContainer.innerHTML = `<p class="message-info">Chargement des suggestions...</p>`;
+  resultsContainer.innerHTML = `<p class="message-info">Loading suggestions...</p>`;
 
   try {
     const activities = await fetchActivityByCriteria(selectedType, "");
     renderActivityList(activities);
   } catch (error) {
     resultsContainer.innerHTML = `
-      <p class="message-info">Erreur lors de la récupération des activités. Réessaie plus tard.</p>
+      <p class="message-info">Error occurred while fetching activities. Please try again later.</p>
     `;
   }
 }
@@ -90,7 +91,7 @@ themeButtons.forEach((button) => {
   button.addEventListener("click", handleThemeClick);
 });
 
-// event delegation for "Relever ce défi" buttons inside generated cards
+// event delegation for "Save this challenge" buttons inside generated cards
 resultsContainer.addEventListener("click", (event) => {
   const button = event.target.closest(".btn-save-explore");
   if (!button) return;
@@ -98,6 +99,8 @@ resultsContainer.addEventListener("click", (event) => {
   const activityData = JSON.parse(button.dataset.activity);
   const isAdded = addChallenge(activityData);
 
-  button.textContent = isAdded ? "Ajouté au carnet !" : "Déjà dans ton carnet";
+  const status = isAdded ? "Added to your journal!" : "Already in your journal";
+  button.innerHTML = `<i class="bi bi-check-lg"></i><span class="visually-hidden">${status}</span>`;
+  button.title = status;
   button.disabled = true;
 });

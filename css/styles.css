@@ -2,10 +2,15 @@
 /* variables */
 
 :root {
-  --couleur-primaire: #eb7125;      
+  --couleur-primaire: #ff8438;
   --couleur-primaire-fonce: #b05116;
-  --fond: #f9f6e8;           
-  --texte: #3b2a1e;          
+  --fond: #fff6df;
+  --surface: #ffe180;
+  --bordure: #e5e7eb;
+  --rayon-bordure: 0.75rem;
+  --ombre-carte: 0 2px 8px rgba(59, 42, 30, 0.08);
+  --couleur-succes: #15803d;
+  --texte: #3b2a1e;
   --texte-secondaire: #54473e;
 }
 
@@ -78,7 +83,6 @@ nav a {
 
 nav a:hover,
 nav a:focus-visible {
-  background-color: none;
   color: var(--couleur-primaire);
   border: 2px solid var(--couleur-primaire);
 }
@@ -161,12 +165,40 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
-#btn-random, .btn-theme {
-  background-color: #e2e8f0;
-  color: var(--couleur-texte);
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.7rem;
 }
 
-#btn-random:hover, .btn-theme:hover {
+.icon-button i {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#btn-random,
+.btn-theme {
+  background-color: #e2e8f0;
+  color: var(--texte);
+}
+
+#btn-random:hover,
+.btn-theme:hover {
   background-color: #cbd5e1;
 }
 
@@ -179,16 +211,15 @@ button:focus-visible {
   margin-bottom: 2rem;
 }
 
-.activity-grid {
-  background-color: var(--couleur-surface);
-  border: 1px solid var(--couleur-bordure);
+.card-activity {
+  background-color: var(--surface);
+  border: 1px solid var(--bordure);
   border-radius: var(--rayon-bordure);
-  padding: 1.5rem;
+  padding: 1rem;
   box-shadow: var(--ombre-carte);
-  margin-bottom: 1rem;
 }
 
-.activity-grid h2 {
+.card-activity h2 {
   font-size: 1.25rem;
   margin-bottom: 0.75rem;
 }
@@ -197,7 +228,6 @@ button:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 1rem;
   font-size: 0.85rem;
 }
 
@@ -212,10 +242,10 @@ button:focus-visible {
 .message-info {
   text-align: center;
   padding: 2rem;
-  color: var(--couleur-texte-secondaire);
-  background-color: var(--couleur-surface);
+  color: var(--texte-secondaire);
+  background-color: var(--surface);
   border-radius: var(--rayon-bordure);
-  border: 1px dashed var(--couleur-bordure);
+  border: 1px dashed var(--bordure);
 }
 
 
@@ -236,7 +266,7 @@ button:focus-visible {
       grid-template-columns: 1fr; 
   }
 
-  .actions-form button {
+  .actions-form button:not(.icon-button) {
     width: 100%;
   }  
 }

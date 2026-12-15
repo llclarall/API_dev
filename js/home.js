@@ -27,17 +27,20 @@ export const TRADUCTION_TYPES = {
 
 export function showActivity(activity) {
   const categoryFr = TRADUCTION_TYPES[activity.type] || activity.type;
-  const textPrice = activity.price === 0 ? "Gratuit" : `Budget : ${Math.round(activity.price * 10)}/10`;
+  const textPrice = activity.price === 0 ? "Free" : `Budget : ${Math.round(activity.price * 10)}/10`;
 
   zoneResults.innerHTML = `
-    <article class="carte-activite">
+    <article class="card-activity">
       <div class="badges">
         <span class="badge">${categoryFr}</span>
         <span class="badge">${activity.participants} participant(s)</span>
         <span class="badge">${textPrice}</span>
       </div>
       <h2>${activity.activity}</h2>
-      <button type="button" id="btn-accept-challenge">Relever ce défi</button>
+      <button type="button" id="btn-accept-challenge" class="icon-button" title="Accept challenge">
+        <i class="bi bi-check-lg"></i>
+        <span class="visually-hidden">Accept challenge</span>
+      </button>
     </article>
   `;
 
@@ -45,7 +48,9 @@ export function showActivity(activity) {
   const btnAccept = document.getElementById("btn-accept-challenge");
   btnAccept.addEventListener("click", () => {
     const added = addChallenge(activity);
-    btnAccept.textContent = added ? "Défi ajouté à ton carnet !" : "Déjà dans ton carnet";
+    const status = added ? "Challenge added to your journal!" : "Already in your journal";
+    btnAccept.innerHTML = `<i class="bi bi-check-lg"></i><span class="visually-hidden">${status}</span>`;
+    btnAccept.title = status;
     btnAccept.disabled = true;
   });
 }
@@ -54,14 +59,14 @@ export function showActivity(activity) {
 
 // handles the click event for the "Random Activity" button (request n1)
 async function clickRandomManager() {
-  zoneResults.innerHTML = `<p class="message-info">Recherche d'une idée en cours...</p>`;
+  zoneResults.innerHTML = `<p class="message-info">Searching for an idea...</p>`;
 
   try {
     const activity = await fetchRandomActivity();
     showActivity(activity);
   } catch (error) {
     zoneResults.innerHTML = `
-      <p class="message-info">Impossible de contacter le serveur. Vérifie ta connexion et réessaie.</p>
+      <p class="message-info">Impossible to contact the server. Check your connection and try again.</p>
     `;
   }
 }
@@ -77,14 +82,14 @@ async function FilterSubmissionManager(event) {
   const chosenType = selectType.value;
   const chosenParticipants = inputParticipants.value.trim();
 
-  zoneResults.innerHTML = `<p class="message-info">Recherche selon tes critères...</p>`;
+  zoneResults.innerHTML = `<p class="message-info">Searching for activities...</p>`;
 
   try {
     const listeActivites = await fetchActivityByCriteria(chosenType, chosenParticipants);
 
     if (listeActivites.length === 0) {
       zoneResults.innerHTML = `
-        <p class="message-info">Aucune activité trouvée pour cette combinaison. Essaie avec d'autres filtres !</p>
+        <p class="message-info">No activities found for this combination. Try with other filters!</p>
       `;
       return;
     }
@@ -93,7 +98,7 @@ async function FilterSubmissionManager(event) {
     showActivity(listeActivites[indexAleatoire]);
   } catch (erreur) {
     zoneResults.innerHTML = `
-      <p class="message-info">Une erreur est survenue lors de la recherche filtrée.</p>
+      <p class="message-info">An error occurred while searching for activities.</p>
     `;
   }
 }

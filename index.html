@@ -3,19 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anti-ennui - Générateur</title>
+    <title>Anti-boredom - Generator</title>
     <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 </head>
 
 <body>
     <header>
         <div class="header-container">
-            <a href="index.html" class="logo">Anti-ennui</a>
+            <a href="index.html" class="logo">Anti-boredom</a>
             <nav>
                 <ul>
-                    <li><a href="index.html" class="active">Générateur</a></li>
-                    <li><a href="challenges.html">Mes défis</a></li>
-                    <li><a href="explore.html">Explorer</a></li>
+                    <li><a href="index.html" class="active">Generator</a></li>
+                    <li><a href="challenges.html">My Challenges</a></li>
+                    <li><a href="explore.html">Explore</a></li>
                 </ul>
             </nav>            
         </div>
@@ -23,39 +24,39 @@
 
     <main>
         <section>
-            <h1>Que faire aujourd'hui ?</h1>
-            <p>Trouve une activité aléatoire ou filtre selon tes envies.</p>
+            <h1>What to do today?</h1>
+            <p>Find a random activity or filter according to your preferences.</p> <br>
 
             <form id="form-filters">
                 <div class="field">
-                <label for="select-type">Catégorie :</label>
+                <label for="select-type">Category :</label>
                 <select id="select-type" name="type">
-                    <option value="">Toutes les catégories</option>
-                    <option value="education">Éducation</option>
-                    <option value="recreational">Loisirs</option>
+                    <option value="">All Categories</option>
+                    <option value="education">Education</option>
+                    <option value="recreational">Recreational</option>
                     <option value="social">Social</option>
-                    <option value="diy">Bricolage (DIY)</option>
-                    <option value="charity">Bénévolat</option>
-                    <option value="cooking">Cuisine</option>
-                    <option value="relaxation">Détente</option>
-                    <option value="music">Musique</option>
+                    <option value="diy">DIY</option>
+                    <option value="charity">Charity</option>
+                    <option value="cooking">Cooking</option>
+                    <option value="relaxation">Relaxation</option>
+                    <option value="music">Music</option>
                     <option value="busywork">Occupation</option>
                 </select>
                 </div>
 
                 <div class="field">
-                    <label for="input-participants">Nombre de participants :</label>
+                    <label for="input-participants">Number of participants :</label>
                     <input type="number" id="input-participants" name="participants" min="1" max="8" placeholder="Ex : 1">
                     </div>
 
                     <div class="actions-form">
-                    <button type="submit" id="btn-filter">Chercher avec filtres</button>
-                    <button type="button" id="btn-random">Surprends-moi !</button>
+                    <button type="submit" id="btn-filter">Search with filters</button>
+                    <button type="button" id="btn-random">Surprise me!</button>
                 </div>
             </form>
 
             <div id="zone-results">
-                <p class="message-info">Clique sur un bouton pour découvrir une activité.</p>
+                <p class="message-info">Press a button to discover an activity.</p>
             </div>
 
         </section>
@@ -63,7 +64,7 @@
     </main>
     
     <footer> 
-        <p>Projet Programmation Web IMAC1 - Propulsé par Bored API</p>
+        <p>Project Web Programming IMAC1 - Powered by Bored API</p>
     </footer>
  
     <script type="module" src="js/home.js"></script>

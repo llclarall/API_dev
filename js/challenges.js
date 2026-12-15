@@ -1,7 +1,7 @@
-import { loadChallenges, toggleChallengeStatus, removeChallenges } from "./stockage.js";
+import { loadChallenges, toggleChallengeStatus, removeChallenge } from "./storage.js";
 
-const challengesListEl = document.getElementById("challenges-list");
-const finishedCountEl = document.getElementById("compteur-termines");
+const challengesListEl = document.getElementById("list-challenges");
+const finishedCountEl = document.getElementById("finished-counter");
 const totalCountEl = document.getElementById("total-counter");
 
 const TRADUCTION_TYPES = {
@@ -27,7 +27,7 @@ function showChallenges() {
 
   if (challenges.length === 0) {
     challengesListEl.innerHTML = `
-      <p class="message-info">Tu n'as pas encore accepté de défi. Rends-toi sur le générateur !</p>
+      <p class="message-info">You haven't accepted any challenges yet. Go to the generator!</p>
     `;
     return;
   }
@@ -37,25 +37,30 @@ function showChallenges() {
     .map((challenge) => {
       const categorieFr = TRADUCTION_TYPES[challenge.type] || challenge.type;
       const styleTermine = challenge.finished ? 'style="opacity: 0.65; border-left: 5px solid var(--couleur-succes);"' : "";
-      const btnTextStatus = challenge.finished ? "Marquer comme à faire" : "Marquer comme terminé";
+      const btnTextStatus = challenge.finished ? "Mark as to-do" : "Mark as finished";
 
       return `
         <article class="card-activity" ${styleTermine}>
           <div class="badges">
             <span class="badge">${categorieFr}</span>
             <span class="badge">${challenge.participants} participant(s)</span>
-            ${challenge.finished ? '<span class="badge" style="background:#dcfce7; color:#166534;">Terminé</span>' : ""}
+            ${challenge.finished ? '<span class="badge" style="background:#dcfce7; color:#166534;">Finished</span>' : ""}
           </div>
           <h2>${challenge.activity}</h2>
           <div class="actions-form">
-            <button type="button" class="btn-status" data-key="${challenge.key}">
-              ${btnTextStatus}
+            <button type="button" class="btn-status icon-button" title="${btnTextStatus}" data-key="${challenge.key}">
+              ${challenge.finished
+                ? '<i class="bi bi-arrow-counterclockwise"></i>'
+                : '<i class="bi bi-check-lg"></i>'}
+              <span class="visually-hidden">${btnTextStatus}</span>
             </button>
-            <button type="button" class="btn-delete" data-key="${challenge.key}" style="background-color: #ef4444;">
-              Supprimer
+            <button type="button" class="btn-delete icon-button" title="Delete" data-key="${challenge.key}" style="background-color: #ef4444;">
+              <i class="bi bi-trash3"></i>
+              <span class="visually-hidden">Delete</span>
             </button>
           </div>
         </article>
+        <br>
       `;
     })
     .join("");
@@ -63,16 +68,16 @@ function showChallenges() {
 
 // handles the click events for the "Mark as Finished" and "Delete" buttons in the challenges list
 challengesListEl.addEventListener("click", (event) => {
-  const cible = event.target;
-  const key = cible.dataset.key;
+  const cible = event.target.closest("button[data-key]");
+  if (!cible) return;
 
-  if (!key) return;
+  const key = cible.dataset.key;
 
   if (cible.classList.contains("btn-status")) {
     toggleChallengeStatus(key);
     showChallenges();
   } else if (cible.classList.contains("btn-delete")) {
-    removeChallenges(key);
+    removeChallenge(key);
     showChallenges();
   }
 });
