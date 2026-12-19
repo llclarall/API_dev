@@ -1,17 +1,31 @@
-# Anti-Ennui — Générateur & Carnet de Défis
+# Anti-Boredom
 
-Projet de programmation web (IMAC1) réalisé en **HTML5, CSS3 et JavaScript natif (ES Modules)**, sans framework ni bibliothèque externe.
+Petit projet web IMAC1 pour trouver des idées d'activités et suivre ses défis.
 
-## Fonctionnalités
-- **Générateur (`index.html`)** : Tirage d'une activité aléatoire ou filtrée par catégorie et nombre de participants.
-- **Carnet de défis (`challenges.html`)** : Sauvegarde persistante des activités acceptées via `localStorage`, suivi de progression et suppression.
-- **Explorer (`explore.html`)** : Jusqu'à 20 activités uniques récupérées aléatoirement par thématique (liste non exhaustive).
+## Les pages
 
-## Lancer le projet en local
-Le projet utilisant des modules JavaScript (`<script type="module">`), il doit être ouvert via un serveur HTTP local (et non directement via `file://`) :
-1. Cloner le dépôt : `git clone <url-du-repo>`
-2. Ouvrir le dossier dans **VS Code**.
-3. Lancer l'extension **Live Server** (clic droit sur `index.html` → *Open with Live Server*).
+- **Generator** (`index.html`) : activité au hasard ou recherche par catégorie et nombre de participant·es.
+- **Explore** (`explore.html`) : suggestions par thème. Jusqu'à 20 activités uniques sont récupérées, mais la liste n'est pas exhaustive.
+- **My Challenges** (`challenges.html`) : enregistrer, terminer ou supprimer ses activités. Les données restent dans le `localStorage` du navigateur.
 
-## API utilisée
-- **Bored API** : `https://www.boredapi.com/api/activity`. Elle autorise les appels directs depuis le navigateur. Les filtres renvoient une activité aléatoire par appel; Explore effectue jusqu'à 20 appels pour afficher les résultats uniques trouvés, sans garantie d'exhaustivité.
+## Lancer le projet
+
+Ouvrez le dossier dans VS Code, puis lancez `index.html` avec l'extension **Live Server**. Une connexion Internet est nécessaire pour récupérer les activités et charger les icônes. Pas d'installation de dépendances requise.
+
+## Technologies et API
+
+HTML, CSS et JavaScript natif (modules ES), avec [Bootstrap Icons](https://icons.getbootstrap.com/) pour les icônes. Les activités viennent de la [Bored API](https://www.boredapi.com/api/activity), qui renvoie une activité aléatoire par requête. Explore en demande jusqu'à 20 et retire les doublons car l'API ne permet pas de récupérer le catalogue complet d'une catégorie.
+
+## Fichiers principaux
+
+```text
+index.html       Générateur
+explore.html     Suggestions par thème
+challenges.html  Carnet de défis
+css/styles.css   Styles
+js/api.js        Appels à l'API
+js/home.js       Générateur
+js/explore.js    Explore
+js/challenges.js Carnet
+js/storage.js    Sauvegarde locale
+```
