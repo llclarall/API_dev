@@ -6,19 +6,20 @@ const zoneResults = document.getElementById("zone-results");
 const formFilters = document.getElementById("form-filters");
 const selectType = document.getElementById("select-type");
 const inputParticipants = document.getElementById("input-participants");
+const btnFilter = document.getElementById("btn-filter");
+const filterHint = document.getElementById("filter-hint");
 
-// dictionary to translate activity types from English to French
-export const TRADUCTION_TYPES = {
-  education: "Éducation",
-  recreational: "Loisirs",
-  social: "Social",
-  diy: "Bricolage (DIY)",
-  charity: "Bénévolat",
-  cooking: "Cuisine",
-  relaxation: "Détente",
-  music: "Musique",
-  busywork: "Occupation"
-};
+function updateFilterAvailability() {
+  const hasFilters = Boolean(selectType.value || inputParticipants.value.trim());
+  btnFilter.disabled = !hasFilters;
+  filterHint.hidden = hasFilters;
+
+  if (hasFilters) {
+    btnFilter.removeAttribute("aria-describedby");
+  } else {
+    btnFilter.setAttribute("aria-describedby", "filter-hint");
+  }
+}
 
 /**
  * generates the HTML to display an activity in the results area
@@ -26,7 +27,7 @@ export const TRADUCTION_TYPES = {
  */
 
 export function showActivity(activity) {
-  const categoryFr = TRADUCTION_TYPES[activity.type] || activity.type;
+  const categoryFr = activity.type || activity.type;
   const textPrice = activity.price === 0 ? "Free" : `Budget : ${Math.round(activity.price * 10)}/10`;
 
   zoneResults.innerHTML = `
@@ -38,7 +39,7 @@ export function showActivity(activity) {
       </div>
       <h2>${activity.activity}</h2>
       <button type="button" id="btn-accept-challenge" class="icon-button" title="Accept challenge">
-        <i class="bi bi-check-lg"></i>
+        <i class="bi bi-bookmark-plus"></i>
         <span class="visually-hidden">Accept challenge</span>
       </button>
     </article>
@@ -82,6 +83,14 @@ async function FilterSubmissionManager(event) {
   const chosenType = selectType.value;
   const chosenParticipants = inputParticipants.value.trim();
 
+  if (!chosenType && !chosenParticipants) {
+    updateFilterAvailability();
+    zoneResults.innerHTML = `
+      <p class="message-info">Choose a category or number of participants to search with filters.</p>
+    `;
+    return;
+  }
+
   zoneResults.innerHTML = `<p class="message-info">Searching for activities...</p>`;
 
   try {
@@ -106,3 +115,6 @@ async function FilterSubmissionManager(event) {
 // Event listeners for the buttons and form
 btnRandom.addEventListener("click", clickRandomManager);
 formFilters.addEventListener("submit", FilterSubmissionManager);
+selectType.addEventListener("change", updateFilterAvailability);
+inputParticipants.addEventListener("input", updateFilterAvailability);
+updateFilterAvailability();

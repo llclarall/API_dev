@@ -3,30 +3,7 @@ import { addChallenge } from "./storage.js";
 
 const themeButtons = document.querySelectorAll(".btn-theme");
 const resultsContainer = document.getElementById("explore-results");
-
-const TYPE_TRANSLATIONS = {
-  education: "Éducation",
-  recreational: "Loisirs",
-  social: "Social",
-  diy: "Bricolage (DIY)",
-  charity: "Bénévolat",
-  cooking: "Cuisine",
-  relaxation: "Détente",
-  music: "Musique",
-  busywork: "Occupation"
-};
-
-/**
- * picks up to N random items from an array without duplicates
- * @param {Array} array 
- * @param {number} count 
- * @returns {Array}
- */
-
-function pickRandomItems(array, count) {
-  const shuffled = [...array].sort(() => 0.5 - Math.random());
-  return shuffled.slice(0, count);
-}
+const EXPLORE_REQUEST_COUNT = 20;
 
 /**
  * renders a list of activity cards into the results container
@@ -41,12 +18,9 @@ function renderActivityList(activities) {
     return;
   }
 
-  // displays up to 4 random suggestions for the selected theme
-  const selection = pickRandomItems(activities, 4);
-
-  resultsContainer.innerHTML = selection
+  resultsContainer.innerHTML = activities
     .map((item) => {
-      const categoryFr = TYPE_TRANSLATIONS[item.type] || item.type;
+      const categoryFr = item.type || item.type;
       const priceLabel = item.price === 0 ? "Free" : `Budget : ${Math.round(item.price * 10)}/10`;
 
       return `
@@ -77,7 +51,7 @@ async function handleThemeClick(event) {
   resultsContainer.innerHTML = `<p class="message-info">Loading suggestions...</p>`;
 
   try {
-    const activities = await fetchActivityByCriteria(selectedType, "");
+    const activities = await fetchActivityByCriteria(selectedType, "", EXPLORE_REQUEST_COUNT);
     renderActivityList(activities);
   } catch (error) {
     resultsContainer.innerHTML = `

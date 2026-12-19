@@ -4,17 +4,6 @@ const challengesListEl = document.getElementById("list-challenges");
 const finishedCountEl = document.getElementById("finished-counter");
 const totalCountEl = document.getElementById("total-counter");
 
-const TRADUCTION_TYPES = {
-  education: "Éducation",
-  recreational: "Loisirs",
-  social: "Social",
-  diy: "Bricolage (DIY)",
-  charity: "Bénévolat",
-  cooking: "Cuisine",
-  relaxation: "Détente",
-  music: "Musique",
-  busywork: "Occupation"
-};
 
 // shows the list of challenges in the "My Challenges" page
 function showChallenges() {
@@ -35,7 +24,7 @@ function showChallenges() {
   // generates the HTML for each challenge and displays it
   challengesListEl.innerHTML = challenges
     .map((challenge) => {
-      const categorieFr = TRADUCTION_TYPES[challenge.type] || challenge.type;
+      const categorieFr = challenge.type || challenge.type;
       const styleTermine = challenge.finished ? 'style="opacity: 0.65; border-left: 5px solid var(--couleur-succes);"' : "";
       const btnTextStatus = challenge.finished ? "Mark as to-do" : "Mark as finished";
 

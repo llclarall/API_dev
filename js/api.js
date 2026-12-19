@@ -44,10 +44,11 @@ export async function fetchRandomActivity() {
  * fetches activities from the Bored API matching specific criteria (request #2)
  * @param {string} type
  * @param {string} participants
+ * @param {number} requestCount
  * @returns {Promise<Array<Object>>}
  */
 
-export async function fetchActivityByCriteria(type = "", participants = "") {
+export async function fetchActivityByCriteria(type = "", participants = "", requestCount = 4) {
   const params = new URLSearchParams();
   if (type) params.append("type", type);
   if (participants) params.append("participants", participants);
@@ -59,9 +60,16 @@ export async function fetchActivityByCriteria(type = "", participants = "") {
   }
 
   try {
-    const results = await Promise.all(
-      Array.from({ length: 4 }, () => fetchApi(`/activity?${params.toString()}`))
-    );
+    const results = [];
+    const batchSize = 4;
+
+    for (let offset = 0; offset < requestCount; offset += batchSize) {
+      const currentBatchSize = Math.min(batchSize, requestCount - offset);
+      const batch = await Promise.all(
+        Array.from({ length: currentBatchSize }, () => fetchApi(`/activity?${params.toString()}`))
+      );
+      results.push(...batch);
+    }
 
     const activities = results.filter((activity) => activity && !activity.error);
     return [...new Map(activities.map((activity) => [activity.key, activity])).values()];
