@@ -13,12 +13,6 @@ function updateFilterAvailability() {
   const hasFilters = Boolean(selectType.value || inputParticipants.value.trim());
   btnFilter.disabled = !hasFilters;
   filterHint.hidden = hasFilters;
-
-  if (hasFilters) {
-    btnFilter.removeAttribute("aria-describedby");
-  } else {
-    btnFilter.setAttribute("aria-describedby", "filter-hint");
-  }
 }
 
 /**

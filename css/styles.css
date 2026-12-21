@@ -2,8 +2,8 @@
 /* variables */
 
 :root {
-  --couleur-primaire: #f25c54;
-  --couleur-primaire-fonce: #d94343;
+  --bouton: #f25c54;
+  --bouton-hover: #d94343;
   --violet: #6650d9;
   --fond: #fff7e9;
   --surface: #fffdf7;
@@ -33,6 +33,28 @@ body {
   flex-direction: column;
 }
 
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--texte);
+  color: white;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+main:focus {
+  outline: 3px solid var(--violet);
+  outline-offset: 4px;
+}
+
 main {
   flex: 1;       
   width: 100%;
@@ -44,7 +66,7 @@ main {
 /* header & nav */
 
 header {
-  background-color: rgba(255, 253, 247, 0.94);
+  background-color: var(--surface);
   border-bottom: 1px solid var(--bordure);
   padding: 1.1rem 1.25rem;
 }
@@ -158,13 +180,13 @@ button {
   padding: 0.7rem 1.25rem;
   border-radius: 0.7rem;
   border: none;
-  background-color: var(--couleur-primaire);
+  background-color: var(--bouton);
   color: #ffffff;
   transition: background-color 0.2s, transform 0.15s;
 }
 
 button:hover {
-  background-color: var(--couleur-primaire-fonce);
+  background-color: var(--bouton-hover);
   transform: translateY(-1px);
 }
 
